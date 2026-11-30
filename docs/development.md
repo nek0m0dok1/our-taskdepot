@@ -92,7 +92,9 @@ GitHub Actions は同じ `tools/versions.json` と PowerShell のセットアッ
 
 ## 依存物の保管場所とライセンス
 
-Scintilla の `Scintilla.dll` は `.tools/scintilla/wscite/Scintilla.dll` に展開します。LLVM-MinGW は利用者コードのコンパイルと検証に使い、アプリ本体の MSVC ビルドとは独立しています。cJSON と Unity は `tools/versions.json` の `libraries` の固定版を CMake FetchContent が SHA-256 検証して取得します。
+Scintilla は、`setup.cmd` が展開した `.tools/scintilla/wscite/` の DLL とライセンス文書がそろっていれば再利用します。新規クローンなどで未配置の場合は、初回の CMake 構成時に `tools/versions.json` の固定 URL から公式 ZIP をダウンロードし、SHA-256 を照合してビルドディレクトリの `_deps/` に展開します。初回取得にはインターネット接続が必要です。
+
+LLVM-MinGW は利用者コードのコンパイルと検証に使い、アプリ本体の MSVC ビルドとは独立しています。cJSON と Unity は `tools/versions.json` の `libraries` の固定版を CMake FetchContent が SHA-256 検証して取得します。
 
 Python は Astral の `python-build-standalone` 専用展開物を `.tools/python/` に置きます。Python 本体の PSF License と配布プロジェクトのライセンス文書は、取得物のライセンス資料および [python-build-standalone](https://github.com/astral-sh/python-build-standalone) を参照してください。clang-format / clang-tidy は PyPI の Windows wheel を個別に SHA-256 検証し、展開後の実行ファイルを検証します。これらの開発ツールはアプリへ同梱しません。配布物のライセンス・再配布条件は [third-party-notices.md](third-party-notices.md) に記録します。
 

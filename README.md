@@ -14,6 +14,7 @@ C言語の課題や練習問題でコードを書いたあと、英文のエラ�
 
 - 対応予定の環境は Windows 11（x64）です。
 - 配布版の公開状況は [GitHub Releases](https://github.com/nek0m0dok1/our-taskdepot/releases) で確認できます。
+- 配布 ZIP を入手したら、内容をまとめて展開して `taskdepot_gui.exe` を起動します。利用者向けの手順に、`git clone`、`setup.cmd`、Visual Studio のインストールは含まれません。
 
 ## 開発に参加する方へ
 
