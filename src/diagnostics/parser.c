@@ -138,12 +138,12 @@ DiagnosticSummary diagnostic_parse(const char *log) {
     DiagnosticError error = {0};
     if (read_error(start, end, &has_qualified_diagnostic, &error)) {
       if (summary.error_count == 0) {
-        summary.first_error = error
+        summary.first_error = error;
       }
       ++summary.error_count;
     }
     start = newline == NULL ? NULL : newline + 1;
   }
-  summary.remaining_error_count = summary.error_count > 1 ? summary.error_count : 0;
+  summary.remaining_error_count = summary.error_count > 0 ? summary.error_count - 1 : 0;
   return summary;
 }
