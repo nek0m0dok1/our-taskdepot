@@ -105,6 +105,37 @@ void test_invalid_utf8(void) {
   _wremove(TEST_FILE);
 }
 
+void test_embedded_nul(void) {
+  FILE *file = NULL;
+  TEST_ASSERT_EQUAL_INT(0, _wfopen_s(&file, TEST_FILE, L"wb"));
+  TEST_ASSERT_NOT_NULL(file);
+  const char bytes[] = {'a', '\0', 'b'};
+  TEST_ASSERT_EQUAL_UINT(sizeof(bytes), fwrite(bytes, 1, sizeof(bytes), file));
+  TEST_ASSERT_EQUAL_INT(0, fclose(file));
+
+  FileImportResult result = {0};
+  TEST_ASSERT_EQUAL(FILE_IMPORT_INVALID_ENCODING, file_import_read(TEST_FILE, &result));
+  TEST_ASSERT_NULL(result.content);
+  TEST_ASSERT_EQUAL_UINT(0, result.length);
+  _wremove(TEST_FILE);
+}
+
+void test_populated_result_is_preserved(void) {
+  create_test_file(TEST_FILE, "int value;");
+
+  FileImportResult result = {0};
+  TEST_ASSERT_EQUAL(FILE_IMPORT_OK, file_import_read(TEST_FILE, &result));
+  char *original_content = result.content;
+
+  TEST_ASSERT_EQUAL(FILE_IMPORT_INVALID_ARGUMENT, file_import_read(TEST_FILE, &result));
+  TEST_ASSERT_EQUAL_PTR(original_content, result.content);
+  TEST_ASSERT_EQUAL_STRING("int value;", result.content);
+  TEST_ASSERT_EQUAL_UINT(strlen("int value;"), result.length);
+
+  file_import_free(&result);
+  _wremove(TEST_FILE);
+}
+
 /* ファイル読み込みで元のファイルが変更されないか */
 void test_original_file_unchanged(void) {
   const char *source = "int original = 1;\n";
@@ -211,6 +242,8 @@ int main(void) {
   RUN_TEST(test_nonexistent_file);
   RUN_TEST(test_null_arguments);
   RUN_TEST(test_invalid_utf8);
+  RUN_TEST(test_embedded_nul);
+  RUN_TEST(test_populated_result_is_preserved);
   RUN_TEST(test_original_file_unchanged);
   RUN_TEST(test_utf8_with_bom);
   RUN_TEST(test_empty_file);

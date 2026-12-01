@@ -1,4 +1,3 @@
-
 #ifndef FILE_IMPORT_H
 #define FILE_IMPORT_H
 
@@ -22,7 +21,7 @@ typedef struct {
   size_t length;
 } FileImportResult;
 
-/* UTF-8形式のCソースファイルを読み込む */
+/* UTF-8形式のCソースファイルを読み込む。resultはゼロ初期化または解放済みとする。 */
 FileImportStatus file_import_read(const wchar_t *path, FileImportResult *result);
 
 /* 読み込み結果のメモリを解放する */

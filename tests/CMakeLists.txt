@@ -8,71 +8,38 @@ add_custom_command(TARGET foundation_smoke POST_BUILD
 )
 add_test(NAME foundation_smoke COMMAND foundation_smoke "$<TARGET_FILE_DIR:foundation_smoke>/Scintilla.dll")
 
+add_executable(compiler_tests test_compiler.c)
+target_link_libraries(compiler_tests PRIVATE compiler unity)
+target_compile_options(compiler_tests PRIVATE /utf-8)
 
-# File import unit tests
-add_executable(test_file_import
-    test_file_import.c
-    ../src/file/file_import.c
+add_executable(compiler_fixture compiler_fixture.c)
+set(_compiler_test_dir "${CMAKE_CURRENT_BINARY_DIR}/compiler-tests/$<CONFIG>")
+set_target_properties(compiler_tests PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${_compiler_test_dir}")
+set_target_properties(compiler_fixture PROPERTIES
+  OUTPUT_NAME clang
+  RUNTIME_OUTPUT_DIRECTORY "${_compiler_test_dir}/compiler/bin"
 )
+add_dependencies(compiler_tests compiler_fixture)
+add_test(NAME compiler_tests COMMAND compiler_tests "$<TARGET_FILE:compiler_fixture>")
+set_tests_properties(compiler_tests PROPERTIES TIMEOUT 30)
 
-target_include_directories(test_file_import PRIVATE
-    "${PROJECT_SOURCE_DIR}/include"
-)
-
-target_link_libraries(test_file_import PRIVATE unity)
-
-if(MSVC)
-    target_compile_options(test_file_import PRIVATE /utf-8)
+set(COMPILER_TEST_CLANG "${PROJECT_SOURCE_DIR}/.tools/llvm-mingw/bin/clang.exe" CACHE FILEPATH
+    "LLVM-MinGW clang.exe for compiler integration tests")
+if(EXISTS "${COMPILER_TEST_CLANG}")
+  add_test(NAME compiler_llvm_mingw COMMAND compiler_tests --llvm-mingw "${COMPILER_TEST_CLANG}")
+  set_tests_properties(compiler_llvm_mingw PROPERTIES TIMEOUT 45)
 endif()
 
+add_executable(test_file_import test_file_import.c)
+target_link_libraries(test_file_import PRIVATE file_import unity)
+target_compile_options(test_file_import PRIVATE /utf-8)
 add_test(NAME file_import_test COMMAND test_file_import)
 
-
-# Windows file selection dialog
-add_library(file_dialog STATIC
-    ../src/file/file_dialog.c
-)
-
-target_include_directories(file_dialog PRIVATE
-    "${PROJECT_SOURCE_DIR}/include"
-)
-
-target_link_libraries(file_dialog PUBLIC comdlg32)
-
-if(MSVC)
-    target_compile_options(file_dialog PRIVATE /utf-8)
-endif()
-
-# Manual test for Windows file dialog and file import
-add_executable(manual_file_dialog
-    manual_file_dialog.c
-    ../src/file/file_import.c
-)
-
-target_include_directories(manual_file_dialog PRIVATE
-    "${PROJECT_SOURCE_DIR}/include"
-)
-
-target_link_libraries(manual_file_dialog PRIVATE file_dialog)
-
-if(MSVC)
-    target_compile_options(manual_file_dialog PRIVATE /utf-8)
-endif()
-
-# Editor state unit tests
-add_executable(test_editor_state
-    test_editor_state.c
-    ../src/file/editor_state.c
-)
-
-target_include_directories(test_editor_state PRIVATE
-    "${PROJECT_SOURCE_DIR}/include"
-)
-
-target_link_libraries(test_editor_state PRIVATE unity)
-
-if(MSVC)
-    target_compile_options(test_editor_state PRIVATE /utf-8)
-endif()
-
+add_executable(test_editor_state test_editor_state.c)
+target_link_libraries(test_editor_state PRIVATE file_import unity)
+target_compile_options(test_editor_state PRIVATE /utf-8)
 add_test(NAME editor_state_test COMMAND test_editor_state)
+
+add_executable(manual_file_dialog manual_file_dialog.c)
+target_link_libraries(manual_file_dialog PRIVATE file_import)
+target_compile_options(manual_file_dialog PRIVATE /utf-8)
