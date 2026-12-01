@@ -3,8 +3,11 @@
 
 #include <string.h>
 
-void setUp(void) {}
-void tearDown(void) {}
+void setUp(void) {
+}
+
+void tearDown(void) {
+}
 
 static void assert_text(const char *expected, DiagnosticText actual) {
   TEST_ASSERT_EQUAL_size_t(strlen(expected), actual.length);
