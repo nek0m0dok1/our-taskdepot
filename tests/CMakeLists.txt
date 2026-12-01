@@ -29,3 +29,17 @@ if(EXISTS "${COMPILER_TEST_CLANG}")
   add_test(NAME compiler_llvm_mingw COMMAND compiler_tests --llvm-mingw "${COMPILER_TEST_CLANG}")
   set_tests_properties(compiler_llvm_mingw PROPERTIES TIMEOUT 45)
 endif()
+
+add_executable(test_file_import test_file_import.c)
+target_link_libraries(test_file_import PRIVATE file_import unity)
+target_compile_options(test_file_import PRIVATE /utf-8)
+add_test(NAME file_import_test COMMAND test_file_import)
+
+add_executable(test_editor_state test_editor_state.c)
+target_link_libraries(test_editor_state PRIVATE file_import unity)
+target_compile_options(test_editor_state PRIVATE /utf-8)
+add_test(NAME editor_state_test COMMAND test_editor_state)
+
+add_executable(manual_file_dialog manual_file_dialog.c)
+target_link_libraries(manual_file_dialog PRIVATE file_import)
+target_compile_options(manual_file_dialog PRIVATE /utf-8)

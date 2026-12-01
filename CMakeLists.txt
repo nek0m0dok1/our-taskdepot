@@ -27,6 +27,15 @@ endif()
 include(CTest)
 include(cmake/Dependencies.cmake)
 
+add_library(file_import STATIC
+  src/file/editor_state.c
+  src/file/file_dialog.c
+  src/file/file_import.c
+)
+target_include_directories(file_import PUBLIC "${PROJECT_SOURCE_DIR}/include")
+target_compile_options(file_import PRIVATE /utf-8)
+target_link_libraries(file_import PRIVATE comdlg32)
+
 if(BUILD_TESTING)
   add_subdirectory(tests)
 endif()
