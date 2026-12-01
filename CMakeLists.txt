@@ -27,6 +27,9 @@ endif()
 include(CTest)
 include(cmake/Dependencies.cmake)
 
+add_library(diagnostic_parser STATIC src/diagnostics/parser.c)
+target_include_directories(diagnostic_parser PUBLIC "${PROJECT_SOURCE_DIR}/include")
+
 add_library(file_import STATIC
   src/file/editor_state.c
   src/file/file_dialog.c

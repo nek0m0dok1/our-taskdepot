@@ -8,6 +8,10 @@ add_custom_command(TARGET foundation_smoke POST_BUILD
 )
 add_test(NAME foundation_smoke COMMAND foundation_smoke "$<TARGET_FILE_DIR:foundation_smoke>/Scintilla.dll")
 
+add_executable(parser_tests test_parser.c)
+target_link_libraries(parser_tests PRIVATE diagnostic_parser unity)
+add_test(NAME parser_tests COMMAND parser_tests)
+
 add_executable(compiler_tests test_compiler.c)
 target_link_libraries(compiler_tests PRIVATE compiler unity)
 target_compile_options(compiler_tests PRIVATE /utf-8)
