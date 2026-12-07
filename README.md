@@ -19,3 +19,15 @@ C言語の課題や練習問題でコードを書いたあと、英文のエラ�
 ## 開発に参加する方へ
 
 環境構築、ビルド、テストの手順は [開発ガイド](docs/development.md) にまとめています。
+
+## ローカルでの起動方法
+
+Windows 11（x64）で、初回は[開発ガイドの初回セットアップ](docs/development.md#初回セットアップ)に従って `setup.cmd` を実行します。セットアップで Debug ビルドが作成されます。
+
+リポジトリのルートを開いた PowerShell で、次のコマンドを実行します。起動すると「C言語エラー解説ツール」のソースコード入力画面が表示されます。
+
+```powershell
+.\build\Debug\taskdepot_gui.exe
+```
+
+ソースを変更した場合は、CMake 4.2 以降が使える PowerShell で `cmake --build --preset default --target taskdepot_gui` を実行してから起動します。
