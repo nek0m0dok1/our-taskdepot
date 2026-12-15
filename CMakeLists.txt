@@ -25,10 +25,19 @@ elseif(CMAKE_VS_WINDOWS_TARGET_PLATFORM_VERSION VERSION_LESS "10.0.22000.0")
 endif()
 
 include(CTest)
+# Keep all in-process C targets on the project's static CRT deployment policy.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 include(cmake/Dependencies.cmake)
 
 add_library(diagnostic_parser STATIC src/diagnostics/parser.c)
 target_include_directories(diagnostic_parser PUBLIC "${PROJECT_SOURCE_DIR}/include")
+
+add_library(diagnostic_matcher STATIC src/diagnostics/matcher.c)
+target_include_directories(diagnostic_matcher PUBLIC "${PROJECT_SOURCE_DIR}/include")
+
+add_library(explanations STATIC src/explanations/loader.c)
+target_include_directories(explanations PUBLIC "${PROJECT_SOURCE_DIR}/include" PRIVATE "${cjson_SOURCE_DIR}")
+target_link_libraries(explanations PUBLIC cjson)
 
 add_library(file_import STATIC
   src/file/editor_state.c
@@ -44,10 +53,18 @@ if(BUILD_TESTING)
 endif()
 
 add_executable(taskdepot_gui WIN32 src/main.c resources/app.rc)
+add_custom_target(taskdepot_assets ALL
+  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+          "${PROJECT_SOURCE_DIR}/resources/explanations.json" "$<TARGET_FILE_DIR:taskdepot_gui>/explanations.json"
+  DEPENDS "${PROJECT_SOURCE_DIR}/resources/explanations.json"
+  VERBATIM
+)
+add_dependencies(taskdepot_gui taskdepot_assets)
 target_compile_options(taskdepot_gui PRIVATE $<$<COMPILE_LANGUAGE:C>:/utf-8>)
-target_link_libraries(taskdepot_gui PRIVATE user32)
+target_link_libraries(taskdepot_gui PRIVATE user32 compiler diagnostic_parser diagnostic_matcher explanations)
 set_property(TARGET taskdepot_gui PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 install(TARGETS taskdepot_gui RUNTIME DESTINATION . COMPONENT Taskdepot)
+install(FILES "${PROJECT_SOURCE_DIR}/resources/explanations.json" DESTINATION . COMPONENT Taskdepot)
 
 # Compilerモジュール
 add_library(compiler STATIC

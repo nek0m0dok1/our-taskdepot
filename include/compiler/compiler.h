@@ -43,6 +43,9 @@ int compile_output_delete(const wchar_t *output_path);
 // 0: 成功、1: 一部の回収に失敗、-1: 作業領域を確保できない。
 int compile_recover_workspaces(void);
 
+// A non-destructive probe for safely creating and removing one new workspace.
+int compile_probe_workspace(void);
+
 // コンパイルの設定
 typedef struct {
   const wchar_t *compiler_path; // コンパイラのパス

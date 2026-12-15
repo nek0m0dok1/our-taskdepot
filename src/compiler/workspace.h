@@ -6,6 +6,7 @@
 typedef struct CompileWorkspace CompileWorkspace;
 
 CompileWorkspace *compile_workspace_create(void);
+int compile_workspace_probe(void);
 const wchar_t *compile_workspace_dir(const CompileWorkspace *workspace);
 const wchar_t *compile_workspace_source(const CompileWorkspace *workspace);
 const wchar_t *compile_workspace_output(const CompileWorkspace *workspace);

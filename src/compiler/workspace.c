@@ -202,6 +202,12 @@ failed: {
   return NULL;
 }
 
+int compile_workspace_probe(void) {
+  CompileWorkspace *workspace = compile_workspace_create();
+  if (workspace == NULL) return 0;
+  return compile_workspace_finish(workspace, FALSE) ? 1 : 0;
+}
+
 const wchar_t *compile_workspace_dir(const CompileWorkspace *workspace) {
   return workspace->dir;
 }
