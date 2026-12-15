@@ -493,8 +493,8 @@ static void UpdateLayout(void) {
         H / 2 + 15, 220, 55);
 
     // Explain Page Layout
-    Move(hExplainText, 40, 80,
-        W - 80, H - 160);
+    Move(hExplainText, 40, 30,
+        W - 80, H - 110);
 
     // Back Button
     Move(hBack, (W - 100) / 2,
@@ -502,7 +502,7 @@ static void UpdateLayout(void) {
 
     int margin = 18;
     int gap = 16;
-
+     
     int contentW = W - margin * 2;
     int columnW = (contentW - gap) / 2;
 
@@ -1126,32 +1126,71 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         hMain = hwnd;
         hMenuTitle = AddControl(
             L"STATIC",
-            L"C ERROR ANALYZER",
+            L"C\u8a00\u8a9e\u30a8\u30e9\u30fc\u89e3\u8aac\u30c4\u30fc\u30eb",
             SS_CENTER, 0);
 
         hStart = AddControl(
             L"BUTTON",
-            L"START",
+            L"\u958b\u59cb",
             BS_PUSHBUTTON, ID_START);
 
         hExplain = AddControl(
             L"BUTTON",
-            L"EXPLAIN",
+            L"\u8aac\u660e",
             BS_PUSHBUTTON, ID_EXPLAIN);
 
         hBack = AddControl(
             L"BUTTON",
-            L"BACK",
+            L"\u623b\u308b",
             BS_PUSHBUTTON, ID_BACK);
 
         hExplainText = AddControl(
-            L"STATIC",
-            L"?A?v?????g????\r\n\r\n"
-            L"1. START?{?^?Åg??ÅÒ????????B\r\n"gs
-            L"2. C???????R?[?h??Åg??????????B\r\n"
-            L"3. ???s?{?^?Åg??ÅÒ????????B\r\n"
-            L"4. ???s??ÅÒ????mÅhF???????B",
-            SS_CENTER, 0);
+            L"EDIT",
+            L"\u64cd\u4f5c\u65b9\u6cd5\u306e\u8aac\u660e\r\n\r\n"
+
+            L"1. +\r\n"
+            L"\u65b0\u3057\u3044C\u8a00\u8a9e\u306e"
+            L"\u30d5\u30a1\u30a4\u30eb\u3092\u4f5c\u6210\u3059\u308b\u3002\r\n\r\n"
+
+            L"2. \u00d7\r\n"
+            L"\u30d5\u30a1\u30a4\u30eb\u306e\u30bf\u30d6\u3092"
+            L"\u9589\u3058\u308b\u3002\r\n\r\n"
+
+            L"3. \u30b3\u30d4\u30fc\r\n"
+            L"\u5165\u529b\u3057\u305f\u30b3\u30fc\u30c9\u3092"
+            L"\u30b3\u30d4\u30fc\u3059\u308b\u3002\r\n\r\n"
+
+            L"4. \u4fdd\u5b58\r\n"
+            L"\u30b3\u30fc\u30c9\u3092\u4fdd\u5b58\u3059\u308b\u3002\r\n\r\n"
+
+            L"5. \u5b9f\u884c\r\n"
+            L"\u30b3\u30fc\u30c9\u306e\u5b9f\u884c\u7d50\u679c\u3092"
+            L"\u78ba\u8a8d\u3059\u308b\u3002"
+            L"\uff08\u73fe\u5728\u306f\u6a21\u64ec\u51e6\u7406\uff09\r\n\r\n"
+
+            L"6. \u7d50\u679c\r\n"
+            L"\u5b9f\u884c\u7d50\u679c\u3092\u8868\u793a\u3059\u308b\u3002\r\n\r\n"
+
+            L"7. \u30a8\u30e9\u30fc\r\n"
+            L"\u30a8\u30e9\u30fc\u60c5\u5831\u3092"
+            L"\u8868\u793a\u3059\u308b\u3002\r\n\r\n"
+
+            L"8. \u30d5\u30a9\u30f3\u30c8\u30b5\u30a4\u30ba\r\n"
+            L"\u6587\u5b57\u306e\u5927\u304d\u3055\u3092"
+            L"\u5909\u66f4\u3059\u308b\u3002\r\n\r\n"
+
+            L"9. \u30c6\u30fc\u30de\u5909\u66f4\r\n"
+            L"\u753b\u9762\u306e\u8272\u3092"
+            L"\u5909\u66f4\u3059\u308b\u3002\r\n\r\n"
+
+            L"10. \u623b\u308b\r\n"
+            L"\u30e1\u30cb\u30e5\u30fc\u753b\u9762\u306b"
+            L"\u623b\u308b\u3002",
+
+            WS_BORDER | WS_VSCROLL |
+            ES_MULTILINE | ES_READONLY |
+            ES_AUTOVSCROLL | ES_LEFT, 604);
+               
 
         hLabelFont = AddControl(L"STATIC", L"\u30d5\u30a9\u30f3\u30c8\u30b5\u30a4\u30ba\uff1a", 0, 0);
 
