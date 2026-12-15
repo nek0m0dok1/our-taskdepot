@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 if (-not $BuildDir) { $BuildDir = Join-Path $projectRoot 'build' }
 $BuildDir = (Resolve-Path -LiteralPath $BuildDir).Path
-$cmake = (Get-Command cmake.exe -CommandType Application).Source
+$cmake = (Get-Command cmake.exe -CommandType Application | Select-Object -First 1).Source
 
 $manifest = Get-Content -LiteralPath (Join-Path $projectRoot 'tools/versions.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $toolchain = $manifest.tools.llvmMingw
@@ -71,7 +71,7 @@ try {
     $stagedZip = Join-Path $stage 'package.zip'
     Push-Location -LiteralPath $payload
     try {
-        & $cmake -E tar cf $stagedZip --format=zip -- taskdepot_gui.exe compiler third-party-notices.md
+        & $cmake -E tar cf $stagedZip --format=zip -- taskdepot_gui.exe explanations.json compiler third-party-notices.md
         if ($LASTEXITCODE -ne 0) { throw "Package creation failed (exit $LASTEXITCODE)." }
     } finally { Pop-Location }
     [IO.File]::Move($stagedZip, $zip)

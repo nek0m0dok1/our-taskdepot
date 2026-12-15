@@ -30,6 +30,8 @@ CompileResult compile_source(const char *source, const CompileOptions *options) 
   return compile_source_with_cancel(source, options, NULL);
 }
 
+int compile_probe_workspace(void) { return compile_workspace_probe(); }
+
 CompileResult compile_source_with_cancel(const char *source, const CompileOptions *options,
                                          void *cancel_event) {
   CompileResult result = {0};
@@ -74,6 +76,23 @@ CompileResult compile_source_with_cancel(const char *source, const CompileOption
       return result;
     }
     compiler_path = bundled_path;
+    if (GetFileAttributesW(compiler_path) == INVALID_FILE_ATTRIBUTES) {
+      wchar_t search[MAX_PATH + 1];
+      if (FAILED(StringCchCopyW(search, _countof(search), exe_path))) return result;
+      /* VS debug/release output is <repo>/build/<config>; check that known layout only. */
+      for (unsigned int level = 0; level < 3; ++level) {
+        wchar_t candidate[MAX_PATH + 1];
+        if (SUCCEEDED(StringCchPrintfW(candidate, _countof(candidate),
+                                       L"%ls\\.tools\\llvm-mingw\\bin\\clang.exe", search)) &&
+            GetFileAttributesW(candidate) != INVALID_FILE_ATTRIBUTES) {
+          StringCchCopyW(bundled_path, _countof(bundled_path), candidate);
+          break;
+        }
+        wchar_t *parent = wcsrchr(search, L'\\');
+        if (parent == NULL || parent == search) break;
+        *parent = L'\0';
+      }
+    }
   }
 
   CompileWorkspace *workspace = compile_workspace_create();

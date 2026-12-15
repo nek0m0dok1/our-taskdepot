@@ -10,5 +10,6 @@
 #define IDC_REPOSITORY 106
 #define IDC_THEME 107
 #define IDC_COPY_RESULT 108
+#define IDC_STATUS 109
 
 #endif

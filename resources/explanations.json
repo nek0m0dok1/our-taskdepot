@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "patterns": [
+    {
+      "id": "missing-semicolon",
+      "pattern": "expected ';'",
+      "title": "セミコロンの不足",
+      "explanation": "文の終わりにはセミコロンが必要です。",
+      "checkpoints": ["直前の文の末尾を確認してください。", "セミコロンが抜けていないか確認してください。"],
+      "priority": 10
+    },
+    {
+      "id": "undeclared-identifier",
+      "pattern": "use of undeclared identifier",
+      "title": "宣言されていない名前",
+      "explanation": "宣言されていない変数や関数の名前が使われています。",
+      "checkpoints": ["名前のスペルを確認してください。", "使用する前に宣言されているか確認してください。"],
+      "priority": 10
+    },
+    {
+      "id": "expected-expression",
+      "pattern": "expected expression",
+      "title": "式が必要です",
+      "explanation": "この位置に値を表す式が必要です。",
+      "checkpoints": ["演算子の前後を確認してください。", "括弧の中に値や変数があるか確認してください。"],
+      "priority": 5
+    }
+  ]
+}

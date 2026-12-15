@@ -12,6 +12,10 @@ add_executable(parser_tests test_parser.c)
 target_link_libraries(parser_tests PRIVATE diagnostic_parser unity)
 add_test(NAME parser_tests COMMAND parser_tests)
 
+add_executable(matcher_tests test_matcher.c)
+target_link_libraries(matcher_tests PRIVATE diagnostic_matcher unity)
+add_test(NAME matcher_tests COMMAND matcher_tests)
+
 add_executable(compiler_tests test_compiler.c)
 target_link_libraries(compiler_tests PRIVATE compiler unity)
 target_compile_options(compiler_tests PRIVATE /utf-8)
@@ -32,6 +36,11 @@ set(COMPILER_TEST_CLANG "${PROJECT_SOURCE_DIR}/.tools/llvm-mingw/bin/clang.exe" 
 if(EXISTS "${COMPILER_TEST_CLANG}")
   add_test(NAME compiler_llvm_mingw COMMAND compiler_tests --llvm-mingw "${COMPILER_TEST_CLANG}")
   set_tests_properties(compiler_llvm_mingw PROPERTIES TIMEOUT 45)
+  add_executable(compile_explanation_tests test_compile_explanation.c)
+  target_link_libraries(compile_explanation_tests PRIVATE compiler diagnostic_parser diagnostic_matcher explanations)
+  target_compile_options(compile_explanation_tests PRIVATE /utf-8)
+  add_test(NAME compile_explanation_tests COMMAND compile_explanation_tests "${COMPILER_TEST_CLANG}" "${PROJECT_SOURCE_DIR}/resources/explanations.json")
+  set_tests_properties(compile_explanation_tests PROPERTIES TIMEOUT 30)
 endif()
 
 add_executable(test_file_import test_file_import.c)
